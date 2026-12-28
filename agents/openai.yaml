@@ -1,0 +1,6 @@
+interface:
+  display_name: "Fast Reader · 快速阅读"
+  short_description: "在本地按页检索文档、识别截图和扫描件，只提取需要的内容"
+  default_prompt: "请用 $fast-reader 读取我的文件，找出与问题相关的内容并标明出处。"
+policy:
+  allow_implicit_invocation: true

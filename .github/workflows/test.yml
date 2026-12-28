@@ -1,0 +1,43 @@
+name: Test Fast Reader
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: '3.12'
+      - name: Install and test on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          FAST_READER_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          ./install.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          foreach ($test in 'test_install', 'test_runtime', 'check', 'benchmark') {
+            & ./.fr-venv/Scripts/python.exe -B "tests/$test.py"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          ./install.ps1 --uninstall
+      - name: Install and test on Unix
+        if: runner.os != 'Windows'
+        env:
+          FAST_READER_PYTHON: ${{ steps.python.outputs.python-path }}
+        run: |
+          sh install.sh
+          for test in test_install test_runtime check benchmark; do
+            .fr-venv/bin/python -B "tests/$test.py"
+          done
+          sh install.sh --uninstall
