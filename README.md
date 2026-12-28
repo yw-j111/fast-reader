@@ -4,7 +4,7 @@
 
 Find a passage in a long document without sending every page to an agent. Fast Reader is a local CLI and Codex skill. It emits UTF-8 JSON Lines with source locations, bounded excerpts and a final status record. No API key or background service is needed.
 
-**0.1.0** · CPython 3.12 (64-bit) · Windows x64 tested locally. Ubuntu 24.04 x64 and macOS 15 (Apple Silicon and Intel) are CI targets awaiting native verification.
+**0.1.0 supports Windows x64 with 64-bit CPython 3.12.** Automated checks run on Windows. Ubuntu 24.04 x64 and macOS 15 (Apple Silicon and Intel) are experimental and unverified. To test them manually, select **Run workflow → Include experimental Linux and macOS tests**.
 
 ## Try it in this checkout
 
@@ -18,7 +18,7 @@ $py = ".\.fr-venv\Scripts\python.exe"
 & $py scripts/read.py README.md --find "source locations" --context 35 --no-cache
 ```
 
-**Linux and macOS**
+**Linux and macOS (experimental)**
 
 ```sh
 sh install.sh

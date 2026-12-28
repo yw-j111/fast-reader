@@ -4,7 +4,7 @@
 
 在几十页的报告里找一段话，先在电脑上定位页码，再把相关段落交给 AI。Fast Reader 既可以独立运行，也可以作为 Codex 技能使用。安装后，文档解析、图片识别和检索都在本机完成，无需 API 密钥或常驻服务。
 
-**0.1.0** 使用 64 位 CPython 3.12。Windows x64 已本地验证。Ubuntu 24.04 x64、macOS 15 的 Apple Silicon 和 Intel 版本已配置自动化测试，尚待原生环境验证。
+**0.1.0 正式支持 Windows x64，使用 64 位 CPython 3.12。** 默认只在 Windows 上运行自动化测试。Ubuntu 24.04 x64 和 macOS 15（Apple Silicon、Intel）保留实验性适配，尚未实机验证。后续可在 Actions 中选择 Run workflow，勾选 Include experimental Linux and macOS tests。
 
 ## 三步试用
 
@@ -18,7 +18,7 @@ $py = ".\.fr-venv\Scripts\python.exe"
 & $py scripts/read.py README.zh-CN.md --find "定位页码" --context 35 --no-cache
 ```
 
-**Linux 和 macOS**
+**Linux 和 macOS（实验性）**
 
 ```sh
 sh install.sh

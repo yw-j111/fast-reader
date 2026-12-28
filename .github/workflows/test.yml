@@ -1,5 +1,13 @@
 name: Test Fast Reader
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      all_platforms:
+        description: Include experimental Linux and macOS tests
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -7,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-24.04, macos-15, macos-15-intel]
+        os: ${{ fromJSON(inputs.all_platforms && '["windows-latest","ubuntu-24.04","macos-15","macos-15-intel"]' || '["windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
